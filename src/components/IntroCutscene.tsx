@@ -9,8 +9,16 @@ interface IntroCutsceneProps {
 
 export const IntroCutscene: React.FC<IntroCutsceneProps> = ({ onComplete, onVideoStart }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hasCompletedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(false);
   const [needsUserUnmute, setNeedsUserUnmute] = useState(false);
+  const introVideoUrl = (import.meta.env.VITE_INTRO_VIDEO_URL || '').trim() || '/intro.mp4';
+
+  const completeOnce = () => {
+    if (hasCompletedRef.current) return;
+    hasCompletedRef.current = true;
+    onComplete();
+  };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -85,7 +93,7 @@ export const IntroCutscene: React.FC<IntroCutsceneProps> = ({ onComplete, onVide
     if (videoRef.current) {
       videoRef.current.pause();
     }
-    onComplete();
+    completeOnce();
   };
 
   return (
@@ -96,12 +104,14 @@ export const IntroCutscene: React.FC<IntroCutsceneProps> = ({ onComplete, onVide
       {/* Pure Native Full-Bleed Video Player (滿板) */}
       <video
         ref={videoRef}
-        src="/intro.mp4"
+        src={introVideoUrl}
+        poster="/intro-poster.jpg"
         autoPlay
         playsInline
         preload="auto"
         onPlay={onVideoStart}
-        onEnded={onComplete}
+        onEnded={completeOnce}
+        onError={completeOnce}
         className="w-full h-full object-cover"
       />
 
