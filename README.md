@@ -34,7 +34,8 @@ npm install
 ```bash
 cp .env.example .env.local
 ```
-*(若後續擴充 AI 生成功能，可在 `.env.local` 中設定 `GEMINI_API_KEY`)*
+- `VITE_INTRO_VIDEO_URL`：正式部署時填入外部物件儲存（如 Cloudflare R2、Supabase Storage）的公開 MP4 網址；本機未設定時會自動讀取 `public/intro.mp4`。若影片載入失敗，會自動跳過片頭進入操作說明，避免黑畫面卡住。
+- *(若後續擴充 AI 生成功能，可在 `.env.local` 中設定 `GEMINI_API_KEY`)*
 
 ### 3. 啟動開發伺服器
 ```bash
